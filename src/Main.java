@@ -85,14 +85,9 @@ public class Main {
 
         try {
             String tripId = prompt("Enter Trip ID: ");
-            String date = prompt("Enter Date: ");
-            String duration = prompt("Enter Duration: ");
-            String departure = prompt("Enter Departure: ");
-            String arrival = prompt("Enter Arrival: ");
-            prompt("Enter Available (SI/NO): ");
             String userId = prompt("Enter User ID for booking: ");
 
-            boolean success = dataManager.bookTrip(tripId, userId, date, duration, departure, arrival);
+            boolean success = dataManager.bookTrip(tripId, userId);
             if (!success) {
                 System.out.println("Booking failed. Please check Trip ID and availability.");
             }

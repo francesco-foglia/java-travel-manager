@@ -82,8 +82,7 @@ public class DataManager {
                 .collect(Collectors.toList());
     }
 
-    public boolean bookTrip(String tripId, String userId, String date, String duration, String departure,
-            String arrival) {
+    public boolean bookTrip(String tripId, String userId) {
 
         Trip trip = trips.stream().filter(t -> t.getId().equals(tripId)).findFirst().orElse(null);
         if (trip == null) {
@@ -96,22 +95,6 @@ public class DataManager {
             return false;
         }
 
-        if (!trip.getDate().equals(date)) {
-            System.out.println("Incorrect date. Expected: " + trip.getDate());
-            return false;
-        }
-        if (!trip.getDuration().equals(duration)) {
-            System.out.println("Incorrect duration. Expected: " + trip.getDuration());
-            return false;
-        }
-        if (!trip.getDeparture().equalsIgnoreCase(departure)) {
-            System.out.println("Incorrect departure. Expected: " + trip.getDeparture());
-            return false;
-        }
-        if (!trip.getArrival().equalsIgnoreCase(arrival)) {
-            System.out.println("Incorrect arrival. Expected: " + trip.getArrival());
-            return false;
-        }
 
         trip.setAvailable("NO");
 
